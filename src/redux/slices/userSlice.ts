@@ -51,6 +51,7 @@ export const login = createAsyncThunk(
         return {
           isAuthenticated: false,
           status: error.response ? error.response.status : 401,
+          message: getApiErrorMessage(error, ''),
         };
       }
 
@@ -76,6 +77,7 @@ export const register = createAsyncThunk(
         return {
           isAuthenticated: false,
           status: error.response ? error.response.status : 401,
+          message: getApiErrorMessage(error, ''),
         };
       }
 
@@ -200,7 +202,10 @@ export const addUserAvatar = createAsyncThunk(
       return {
         url: response.data.url,
       };
-    } catch {
+    } catch (error) {
+      toast.error(
+        getApiErrorMessage(error, 'The avatar could not be uploaded.'),
+      );
       return {
         url: '',
       };

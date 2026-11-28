@@ -4,6 +4,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from 'redux/store';
 import { getUserById } from 'redux/slices/userSlice';
 import { Components } from 'components';
+import { useDocumentTitle } from 'utils/useDocumentTitle';
 
 import NotFound from '../NotFound';
 import ProfileHeader from './ProfileHeader';
@@ -15,6 +16,11 @@ const UserProfileAsGuest = () => {
   const me = useAppSelector((state) => state.userReducer.user);
   const visitedUser = useAppSelector((state) => state.userReducer.visitedUser);
   const [loadedId, setLoadedId] = React.useState<string>();
+  useDocumentTitle(
+    visitedUser.id === id
+      ? `${visitedUser.firstName} ${visitedUser.lastName}`.trim()
+      : undefined,
+  );
 
   React.useEffect(() => {
     if (!id || id === me.id) return;

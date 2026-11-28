@@ -34,6 +34,11 @@ export const getPosts = createAsyncThunk(
       };
     } catch (error) {
       if (isAxiosError(error)) {
+        if (error.response && error.response.status < 500) {
+          toast.error(
+            getApiErrorMessage(error, 'The posts could not be loaded.'),
+          );
+        }
         return {
           posts: [],
           totalPostsNumber: 0,
@@ -248,10 +253,9 @@ export const addPostImage = createAsyncThunk(
         url: response.data.url,
       };
     } catch (error) {
-      if (isAxiosError(error)) {
-        return {};
-      }
-
+      toast.error(
+        getApiErrorMessage(error, 'The image could not be uploaded.'),
+      );
       return {};
     }
   },

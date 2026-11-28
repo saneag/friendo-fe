@@ -1,6 +1,7 @@
 import React from 'react';
 
 import axios from 'services/axios.service';
+import { useDocumentTitle } from 'utils/useDocumentTitle';
 
 interface IVersion {
   commit: string;
@@ -37,6 +38,7 @@ const frontendVersion: IVersion = {
 };
 
 const Version = () => {
+  useDocumentTitle('Version');
   const [backend, setBackend] = React.useState<IVersion | null>(null);
   const [failed, setFailed] = React.useState(false);
 

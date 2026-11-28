@@ -2,7 +2,7 @@
 
 The React and TypeScript frontend for Friendo, a course project social media application. It provides registration and login, a searchable post feed, user profiles, image posts, comments, and like/dislike reactions.
 
-The frontend now uses **Vite instead of Create React App**. The matching [backend](https://github.com/saneag/proiect-de-curs-backend) uses **PostgreSQL through Prisma instead of MongoDB**. Deploy matching versions: API records and frontend state use `id` instead of the old `_id` field.
+The frontend now uses **Vite instead of Create React App**. The matching [backend](https://github.com/saneag/friendo-be) uses **PostgreSQL through Prisma instead of MongoDB**. Deploy matching versions: API records and frontend state use `id` instead of the old `_id` field.
 
 ## Contents
 
@@ -101,19 +101,19 @@ and [command cheatsheet](https://github.com/saneag/toggle-ctrl/blob/main/deploy/
 Use Docker Engine with the Compose plugin, Git, Python 3, systemd, and `flock` on Ubuntu. No host Node.js installation is required for Docker builds. Keep the repositories beside each other:
 
 ```text
-~/proiect-de-curs/
-  proiect-de-curs-backend/
-  proiect-de-curs-frontend/
+~/friendo/
+  friendo-be/
+  friendo-fe/
 ```
 
 For a new installation:
 
 ```bash
-mkdir -p ~/proiect-de-curs
-cd ~/proiect-de-curs
-git clone https://github.com/saneag/proiect-de-curs-backend.git
-git clone https://github.com/saneag/proiect-de-curs-frontend.git
-cd proiect-de-curs-backend
+mkdir -p ~/friendo
+cd ~/friendo
+git clone https://github.com/saneag/friendo-be.git
+git clone https://github.com/saneag/friendo-fe.git
+cd friendo-be
 cp .env.example .env
 chmod 600 .env
 ```
@@ -140,7 +140,7 @@ If retaining MongoDB data, follow the backend's `BACKUP-IMPORT.md` **before star
 ### 3. Start the frontend and backend
 
 ```bash
-cd ~/proiect-de-curs/proiect-de-curs-backend
+cd ~/friendo/friendo-be
 bash scripts/start-friendo.sh
 ```
 
@@ -183,7 +183,7 @@ Use the printed ports if different. Expect frontend HTTP 200 and protected API H
 
 For updates, back up first, pull matching releases of both repositories, rebuild images, explicitly run the migration service, and rerun the launcher. Preserve the Compose project name and the `postgres_data` and `uploads_data` volumes.
 
-See the backend [README](https://github.com/saneag/proiect-de-curs-backend#readme) for the full Ubuntu walkthrough and [DEPLOYMENT.md](https://github.com/saneag/proiect-de-curs-backend/blob/master/DEPLOYMENT.md) for the shortcut, boot service, tunnels, backups, and rollback.
+See the backend [README](https://github.com/saneag/friendo-be#readme) for the full Ubuntu walkthrough and [DEPLOYMENT.md](https://github.com/saneag/friendo-be/blob/master/DEPLOYMENT.md) for the shortcut, boot service, tunnels, backups, and rollback.
 
 ## Testing and limitations
 

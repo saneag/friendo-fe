@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 
 import { useAppSelector } from 'redux/store';
 import { Components } from 'components';
+import { useDocumentTitle } from 'utils/useDocumentTitle';
 
 import EditProfileDialog from './EditProfileDialog';
 import ProfileHeader from './ProfileHeader';
@@ -10,6 +11,7 @@ import ProfileHeader from './ProfileHeader';
 const UserProfile = () => {
   const user = useAppSelector((state) => state.userReducer.user);
   const [isEditOpen, setIsEditOpen] = React.useState<boolean>(false);
+  useDocumentTitle(`${user.firstName} ${user.lastName}`.trim());
 
   return (
     <div className="mx-auto my-6 flex w-full max-w-2xl flex-col gap-8 px-4">
