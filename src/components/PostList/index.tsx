@@ -3,7 +3,7 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import { useParams } from 'react-router';
 
 import { useAppDispatch, useAppSelector } from 'redux/store';
-import { getPosts, resetPosts, setPostCreated } from 'redux/slices/postSlice';
+import { getPosts, resetPosts } from 'redux/slices/postSlice';
 
 import PostCard from './PostCard';
 import { type IPostExtended } from '../../shared/interfaces/IPost';
@@ -27,10 +27,7 @@ const PostList = ({ children, className, creatorId: authorId }: IPostList) => {
     (state) => state.postReducer.totalPostsNumber,
   );
   const [search, setSearch] = React.useState('');
-  const page = Math.ceil(posts.length / 10);
-  const isPostCreated = useAppSelector(
-    (state) => state.postReducer.isPostCreated,
-  );
+  const page = useAppSelector((state) => state.postReducer.loadedPages);
 
   const fetchPosts = React.useCallback(
     async (limit = 10) => {
@@ -58,13 +55,6 @@ const PostList = ({ children, className, creatorId: authorId }: IPostList) => {
     fetchPosts();
   }, [fetchPosts]);
 
-  React.useEffect(() => {
-    if (isPostCreated) {
-      fetchPosts();
-      dispatch(setPostCreated(false));
-    }
-  }, [isPostCreated, dispatch, fetchPosts]);
-
   return (
     <div
       className={`flex w-full max-w-2xl flex-col gap-10 justify-self-center ${className ?? ''}`}
@@ -81,7 +71,7 @@ const PostList = ({ children, className, creatorId: authorId }: IPostList) => {
         className="flex flex-col gap-10"
       >
         {posts.map((post: IPostExtended) => (
-          <PostCard key={post.id} post={post} />
+          <PostCard key={post.clientKey ?? post.id} post={post} />
         ))}
       </InfiniteScroll>
     </div>

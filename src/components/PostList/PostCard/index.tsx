@@ -43,7 +43,9 @@ const PostCard = ({ post }: PostCardProps) => {
   }
 
   return (
-    <div className="w-full rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <div
+      className={`w-full rounded-2xl border border-gray-200 bg-white shadow-sm ${userPost.isPending ? 'opacity-70' : ''}`}
+    >
       <PostContext.Provider value={{ userPost, setUserPost }}>
         <CardHeader />
         <CardBody />

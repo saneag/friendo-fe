@@ -21,7 +21,7 @@ const Header = () => {
         <div className="grid h-full grid-cols-[auto_1fr_auto] items-center gap-2 px-3 md:grid-cols-3 md:justify-items-center md:px-0">
           <div>
             <NavLink to="/">
-              <img src={logo} alt="Home" className="h-10 md:h-12" />
+              <img src={logo} alt="Home" className="h-8 md:h-10" />
             </NavLink>
           </div>
           <div
