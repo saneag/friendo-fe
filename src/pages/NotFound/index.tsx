@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Home } from 'lucide-react';
 
+import { useDocumentTitle } from 'utils/useDocumentTitle';
+
 const NotFound = () => {
+  useDocumentTitle('Page not found');
   return (
     <div className="flex min-h-[calc(100vh-4rem)] w-full items-center justify-center px-4">
       <div className="flex w-full max-w-md flex-col items-center rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-gray-200">

@@ -7,6 +7,7 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { login, register, resetStatus } from 'redux/slices/userSlice';
 import { type IUserRegister } from 'shared/interfaces/IUser';
+import { useDocumentTitle } from 'utils/useDocumentTitle';
 
 import { FormikFields, ApiError } from './FormikFields';
 import { LoginSchema, RegisterSchema } from './FormikSchemas';
@@ -14,13 +15,16 @@ import { LoginSchema, RegisterSchema } from './FormikSchemas';
 interface IPayload {
   isAuthenticated: boolean;
   status: number;
+  message?: string;
 }
 
 const Login = () => {
+  useDocumentTitle('Login');
   const dispatch = useAppDispatch();
 
   const [isRegister, setIsRegister] = React.useState(false);
   const [responseStatus, setResponseStatus] = React.useState(0);
+  const [responseMessage, setResponseMessage] = React.useState('');
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -41,15 +45,17 @@ const Login = () => {
 
     if (isRegister) {
       const { payload } = await dispatch(register(values));
-      const { status } = payload as IPayload;
+      const { status, message } = payload as IPayload;
       setResponseStatus(status);
+      setResponseMessage(message ?? '');
       if (status >= 400) {
         return;
       }
     } else {
       const { payload } = await dispatch(login({ email, password }));
-      const { status } = payload as IPayload;
+      const { status, message } = payload as IPayload;
       setResponseStatus(status);
+      setResponseMessage(message ?? '');
 
       if (status >= 400) {
         return;
@@ -107,20 +113,15 @@ const Login = () => {
                 />
               )}
 
-              {!isRegister && responseStatus === 401 && (
-                <ApiError value={'Username or password is wrong'} />
-              )}
-
-              {isRegister && responseStatus === 409 && (
-                <ApiError value={'Email already exist'} />
-              )}
-
-              {responseStatus === 403 && (
-                <ApiError value={'The server rejected this request'} />
-              )}
-
-              {responseStatus >= 500 && (
-                <ApiError value={'Something went wrong with server'} />
+              {responseStatus >= 400 && (
+                <ApiError
+                  value={
+                    responseMessage ||
+                    (responseStatus >= 500
+                      ? 'Something went wrong with server'
+                      : 'Request failed')
+                  }
+                />
               )}
 
               <div className="flex justify-around">
