@@ -21,6 +21,8 @@ const commit =
     ? envCommit
     : `${git('rev-parse --short HEAD') || 'unknown'}${!envCommit && git('status --porcelain') ? '-dirty' : ''}`;
 
+const apiTarget = process.env.API_PROXY_TARGET || 'http://127.0.0.1:5000';
+
 export default defineConfig({
   define: {
     __APP_COMMIT__: JSON.stringify(commit),
@@ -48,8 +50,8 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api': 'http://127.0.0.1:5000',
-      '/uploads': 'http://127.0.0.1:5000',
+      '/api': apiTarget,
+      '/uploads': apiTarget,
     },
   },
 });
