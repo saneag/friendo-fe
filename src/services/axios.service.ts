@@ -42,7 +42,7 @@ instance.interceptors.response.use(undefined, async (error) => {
   const status = error.response?.status;
   const accessDenied =
     (status === 401 || status === 403) &&
-    error.response?.data?.message === 'Access denied';
+    error.response?.data?.code === 'ACCESS_DENIED';
 
   if (
     !config ||
