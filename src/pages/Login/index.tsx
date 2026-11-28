@@ -43,7 +43,7 @@ const Login = () => {
       const { payload } = await dispatch(register(values));
       const { status } = payload as IPayload;
       setResponseStatus(status);
-      if (status === 409) {
+      if (status >= 400) {
         return;
       }
     } else {
@@ -51,7 +51,7 @@ const Login = () => {
       const { status } = payload as IPayload;
       setResponseStatus(status);
 
-      if (status === 401) {
+      if (status >= 400) {
         return;
       }
     }
@@ -115,7 +115,11 @@ const Login = () => {
                 <ApiError value={'Email already exist'} />
               )}
 
-              {!isRegister && responseStatus === 500 && (
+              {responseStatus === 403 && (
+                <ApiError value={'The server rejected this request'} />
+              )}
+
+              {responseStatus >= 500 && (
                 <ApiError value={'Something went wrong with server'} />
               )}
 
