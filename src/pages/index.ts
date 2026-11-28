@@ -5,6 +5,7 @@ import UserProfile from './UserProfile';
 import UserProfileAsGuest from './UserProfile/UserProfileAsGuest';
 import MyPosts from './MyPosts';
 import NotFound from './NotFound';
+import Version from './Version';
 
 export const Pages = {
   Home,
@@ -14,4 +15,5 @@ export const Pages = {
   UserProfileAsGuest,
   MyPosts,
   NotFound,
+  Version,
 };

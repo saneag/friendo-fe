@@ -13,6 +13,7 @@ export const useRoutes = (isAuthenticated: boolean) => {
         <Route path="/userProfile" element={<Pages.UserProfile />} />
         <Route path="/userProfile/:id" element={<Pages.UserProfileAsGuest />} />
         <Route path="/myPosts/:id" element={<Pages.MyPosts />} />
+        <Route path="/version" element={<Pages.Version />} />
         <Route path="/login" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Pages.NotFound />} />
       </Routes>
