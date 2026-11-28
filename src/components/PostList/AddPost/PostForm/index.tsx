@@ -4,6 +4,7 @@ import { FileUploader } from 'react-drag-drop-files';
 import { ImagePlus, X } from 'lucide-react';
 
 import { useAppDispatch } from 'redux/store';
+import { isAcceptableImage } from 'utils/imageFile';
 import {
   addPostImage,
   createBasicPost,
@@ -74,6 +75,7 @@ const PostForm = ({ setIsAddPostFormOpen, post }: IProps) => {
 
   const handleChangeFile = async (e: File | File[]) => {
     const file = Array.isArray(e) ? e[0] : e;
+    if (!isAcceptableImage(file)) return;
     const formData = new FormData();
     if (
       image &&
