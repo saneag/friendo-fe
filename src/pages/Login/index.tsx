@@ -36,6 +36,8 @@ const Login = () => {
   ) => {
     setIsRegister(!isRegister);
     dispatch(resetStatus());
+    setResponseStatus(0);
+    setResponseMessage('');
     setErrorsCallback({});
     resetFormCallback();
   };

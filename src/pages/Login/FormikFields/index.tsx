@@ -60,7 +60,9 @@ export const FormikFields = ({
         )}
       </div>
       {showError && (
-        <div className="-mt-3 mb-3 font-bold text-red-500">{meta.error}</div>
+        <div className="-mt-3 mb-3 w-9/12 font-bold break-words text-red-500">
+          {meta.error}
+        </div>
       )}
     </>
   );
@@ -68,8 +70,10 @@ export const FormikFields = ({
 
 export const ApiError = ({ value }: IFormikFieldsProps) => {
   return (
-    <div>
-      <p className="-mt-2 mb-3 text-center font-bold text-red-500">{value}</p>
+    <div className="w-9/12">
+      <p className="-mt-2 mb-3 text-center font-bold break-words text-red-500">
+        {value}
+      </p>
     </div>
   );
 };
