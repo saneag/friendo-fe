@@ -24,6 +24,10 @@ export interface IPostExtended extends IPostLikeComment, IPostImage {
   id: string;
   createdAt: string;
   updatedAt: string;
+  // Set while the server has not confirmed a new post yet.
+  isPending?: boolean;
+  // Keeps the React key stable when a temporary id becomes the real one.
+  clientKey?: string;
 }
 
 export interface IPostReaction {

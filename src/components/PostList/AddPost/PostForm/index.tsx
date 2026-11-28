@@ -10,7 +10,6 @@ import {
   createPostWithImage,
   deletePostImage,
   editPost,
-  setPostCreated,
 } from 'redux/slices/postSlice';
 import { type IPostExtended } from 'shared/interfaces/IPost';
 
@@ -33,15 +32,11 @@ const PostForm = ({ setIsAddPostFormOpen, post }: IProps) => {
   const [title, setTitle] = React.useState<string>(post?.title ?? '');
   const [content, setContent] = React.useState<string>(post?.content ?? '');
   const [image, setImage] = React.useState<string>(post?.image ?? '');
-  const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
 
   const fileTypes = ['JPG', 'PNG', 'JPEG'];
   const textLength = getPlainTextLength(content);
   const canSubmit =
-    title.trim() !== '' &&
-    textLength > 0 &&
-    textLength <= MAX_CONTENT_LENGTH &&
-    !isSubmitting;
+    title.trim() !== '' && textLength > 0 && textLength <= MAX_CONTENT_LENGTH;
 
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -51,8 +46,9 @@ const PostForm = ({ setIsAddPostFormOpen, post }: IProps) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [setIsAddPostFormOpen]);
 
+  // The form closes at once; the post list updates before the server answers.
   const handleSubmit = async () => {
-    setIsSubmitting(true);
+    setIsAddPostFormOpen(false);
 
     if (isEdit) {
       const result = await dispatch(
@@ -61,18 +57,14 @@ const PostForm = ({ setIsAddPostFormOpen, post }: IProps) => {
       if (editPost.fulfilled.match(result) && post.image !== image) {
         if (post.image) await dispatch(deletePostImage(post.image));
       }
-      setIsAddPostFormOpen(false);
-      dispatch(setPostCreated(true));
       return;
     }
 
     if (image !== '') {
-      await dispatch(createPostWithImage({ title, content, image }));
+      void dispatch(createPostWithImage({ title, content, image }));
     } else {
-      await dispatch(createBasicPost({ title, content }));
+      void dispatch(createBasicPost({ title, content }));
     }
-    setIsAddPostFormOpen(false);
-    dispatch(setPostCreated(true));
   };
 
   const handleRemoveImage = async () => {
@@ -188,13 +180,7 @@ const PostForm = ({ setIsAddPostFormOpen, post }: IProps) => {
             disabled={!canSubmit}
             onClick={handleSubmit}
           >
-            {isSubmitting
-              ? isEdit
-                ? 'Saving…'
-                : 'Posting…'
-              : isEdit
-                ? 'Save'
-                : 'Post'}
+            {isEdit ? 'Save' : 'Post'}
           </button>
         </div>
       </motion.div>

@@ -2,7 +2,7 @@ import React from 'react';
 
 import { CommentInputContext, PostContext } from '../index';
 import { useAppDispatch, useAppSelector } from 'redux/store';
-import { getPost, reactToPost } from 'redux/slices/postSlice';
+import { addComment } from 'redux/slices/postSlice';
 import { Components } from '../../../index';
 
 const MAX_LENGTH = 500;
@@ -14,52 +14,26 @@ const CardCommentAdd = () => {
   const { setShowCommentInput } = React.useContext(CommentInputContext);
   const { userPost } = React.useContext(PostContext);
   const [comment, setComment] = React.useState('');
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [error, setError] = React.useState('');
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
 
   React.useEffect(() => {
     textareaRef.current?.focus();
   }, []);
 
-  const canSubmit = comment.trim() !== '' && !isSubmitting;
+  const canSubmit = comment.trim() !== '';
 
-  const handleComment = async () => {
+  // The comment appears at once; a failure removes it again and shows a toast.
+  const handleComment = () => {
     if (!canSubmit) return;
-    setIsSubmitting(true);
-    setError('');
-
-    let result: { ok: boolean; message?: string };
-    try {
-      result = await dispatch(
-        reactToPost({
-          postId: userPost.id,
-          reactionType: 'comment',
-          comment: comment.trim(),
-        }),
-      ).unwrap();
-    } catch {
-      result = { ok: false };
-    }
-
-    if (!result.ok) {
-      // Keep the text so nothing is lost, and say what went wrong.
-      setError(result.message ?? 'The comment could not be sent.');
-      setIsSubmitting(false);
-      return;
-    }
-
-    await dispatch(getPost({ postId: userPost.id }));
-
+    void dispatch(addComment({ postId: userPost.id, content: comment.trim() }));
     setComment('');
-    setIsSubmitting(false);
     setShowCommentInput(false);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
-      void handleComment();
+      handleComment();
     } else if (e.key === 'Escape') {
       setShowCommentInput(false);
     }
@@ -82,17 +56,9 @@ const CardCommentAdd = () => {
           placeholder="Write a comment..."
           aria-label="Write a comment"
           className="w-full resize-none rounded-2xl border border-gray-300 bg-white px-4 py-2.5 text-base text-gray-900 outline-hidden transition placeholder:text-gray-500 hover:border-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
-          onChange={(e) => {
-            setComment(e.target.value);
-            setError('');
-          }}
+          onChange={(e) => setComment(e.target.value)}
           onKeyDown={handleKeyDown}
         />
-        {error && (
-          <p role="alert" className="text-sm font-medium text-red-600">
-            {error}
-          </p>
-        )}
         <div className="flex items-center justify-between gap-2">
           <span
             className={`text-sm ${
@@ -117,7 +83,7 @@ const CardCommentAdd = () => {
               disabled={!canSubmit}
               onClick={handleComment}
             >
-              {isSubmitting ? 'Posting…' : 'Comment'}
+              Comment
             </button>
           </div>
         </div>

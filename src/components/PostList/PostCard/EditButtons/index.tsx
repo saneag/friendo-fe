@@ -3,7 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 
 import { useAppDispatch } from 'redux/store';
-import { deletePost, setPostCreated } from 'redux/slices/postSlice';
+import { deletePost } from 'redux/slices/postSlice';
 import { type IPostExtended } from 'shared/interfaces/IPost';
 import PostForm from '../../AddPost/PostForm';
 
@@ -38,10 +38,9 @@ const EditButtons = ({ post }: EditButtonsProps) => {
     };
   }, [isOpen]);
 
-  const handleDelete = async () => {
+  const handleDelete = () => {
     setIsOpen(false);
-    await dispatch(deletePost(post.id));
-    dispatch(setPostCreated(true));
+    void dispatch(deletePost(post.id));
   };
 
   return (

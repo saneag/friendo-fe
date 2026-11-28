@@ -11,6 +11,8 @@ import {
   type IUserResponse,
 } from 'shared/interfaces/IUser';
 import { isAxiosError } from 'axios';
+import { toast } from 'react-toastify';
+import { getApiErrorMessage } from 'utils/apiError';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -170,6 +172,9 @@ export const updateUser = createAsyncThunk(
         isAuthenticated: true,
       };
     } catch (error) {
+      toast.error(
+        getApiErrorMessage(error, 'Your profile could not be saved.'),
+      );
       if (isAxiosError(error)) {
         return {
           status: error.response ? error.response.status : 409,
@@ -226,6 +231,8 @@ const initialState = {
   isAuthenticated: false,
   user: {} as IUserResponse,
   visitedUser: {} as IUserResponse,
+  // The profile as it was before each unconfirmed update, by request id.
+  rollbacks: {} as Record<string, IUserResponse>,
 };
 
 export const userSlice = createSlice({
@@ -271,10 +278,19 @@ export const userSlice = createSlice({
       state.isAuthenticated = action.payload.isAuthenticated;
       state.user = action.payload.user || ({} as IUserResponse);
     });
+    // The new profile shows immediately and is undone if the server refuses it.
+    builder.addCase(updateUser.pending, (state, action) => {
+      state.rollbacks[action.meta.requestId] = state.user;
+      state.user = { ...state.user, ...action.meta.arg };
+    });
     builder.addCase(updateUser.fulfilled, (state, action) => {
       state.status = action.payload.status;
+      const previous = state.rollbacks[action.meta.requestId];
+      delete state.rollbacks[action.meta.requestId];
       if (action.payload.status >= 200 && action.payload.status < 300) {
         state.user = action.payload.user as IUserResponse;
+      } else if (previous) {
+        state.user = previous;
       }
     });
   },

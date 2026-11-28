@@ -104,17 +104,21 @@ const EditProfileDialog = ({ onClose }: IProps) => {
               description: user.description ?? '',
             }}
             validationSchema={UserEditSchema}
-            onSubmit={async (values) => {
-              const result = await dispatch(
-                updateUser({ ...values, avatarUrl: avatar }),
-              );
-              const { status } = result.payload as { status: number };
-              if (status < 200 || status >= 300) return;
-
-              if (hasNewAvatar && user.avatarUrl) {
-                await dispatch(deleteUserAvatar(user.avatarUrl));
-              }
+            onSubmit={(values) => {
+              // The dialog closes at once and the profile updates optimistically.
+              const previousAvatar = user.avatarUrl;
+              const replacedAvatar = hasNewAvatar;
               onClose();
+              void dispatch(updateUser({ ...values, avatarUrl: avatar })).then(
+                (result) => {
+                  const { status } = result.payload as { status: number };
+                  const saved = status >= 200 && status < 300;
+                  const orphan = saved ? previousAvatar : avatar;
+                  if (replacedAvatar && orphan) {
+                    void dispatch(deleteUserAvatar(orphan));
+                  }
+                },
+              );
             }}
           >
             {({ values, dirty, isSubmitting, isValid }) => (

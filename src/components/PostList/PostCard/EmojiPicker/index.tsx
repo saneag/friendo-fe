@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { MessageCircleText, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { convertNumber } from 'utils/convertBigNumber';
 import { useAppDispatch, useAppSelector } from 'redux/store';
-import { getPost, reactToPost } from 'redux/slices/postSlice';
+import { reactToPost } from 'redux/slices/postSlice';
 import { CommentInputContext, PostContext } from '../index';
 
 const EmojiPicker = () => {
@@ -27,26 +27,8 @@ const EmojiPicker = () => {
     );
   };
 
-  const handleLike = async () => {
-    await dispatch(
-      reactToPost({
-        postId: userPost.id,
-        reactionType: 'like',
-      }),
-    );
-
-    await dispatch(getPost({ postId: userPost.id }));
-  };
-
-  const handleDislike = async () => {
-    await dispatch(
-      reactToPost({
-        postId: userPost.id,
-        reactionType: 'dislike',
-      }),
-    );
-
-    await dispatch(getPost({ postId: userPost.id }));
+  const handleReaction = (reactionType: 'like' | 'dislike') => {
+    void dispatch(reactToPost({ postId: userPost.id, reactionType }));
   };
 
   return (
@@ -58,8 +40,9 @@ const EmojiPicker = () => {
           aria-pressed={!!checkIfUserLiked()}
           initial={{ scale: 1 }}
           whileTap={{ scale: 0.8 }}
-          className="cursor-pointer"
-          onClick={handleLike}
+          className="cursor-pointer disabled:cursor-default disabled:opacity-60"
+          disabled={userPost.isPending}
+          onClick={() => handleReaction('like')}
         >
           <ThumbsUp
             className={`size-6 ${
@@ -78,8 +61,9 @@ const EmojiPicker = () => {
           aria-pressed={!!checkIfUserDisliked()}
           initial={{ scale: 1 }}
           whileTap={{ scale: 0.8 }}
-          className="cursor-pointer"
-          onClick={handleDislike}
+          className="cursor-pointer disabled:cursor-default disabled:opacity-60"
+          disabled={userPost.isPending}
+          onClick={() => handleReaction('dislike')}
         >
           <ThumbsDown
             className={`size-6 ${
@@ -98,7 +82,8 @@ const EmojiPicker = () => {
           aria-expanded={showCommentInput}
           initial={{ scale: 1 }}
           whileTap={{ scale: 0.8 }}
-          className="cursor-pointer"
+          className="cursor-pointer disabled:cursor-default disabled:opacity-60"
+          disabled={userPost.isPending}
           onClick={() => setShowCommentInput(!showCommentInput)}
         >
           <MessageCircleText className="size-6" />
