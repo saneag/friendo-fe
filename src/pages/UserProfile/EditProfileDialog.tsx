@@ -10,6 +10,7 @@ import {
   updateUser,
 } from 'redux/slices/userSlice';
 import { Components } from 'components';
+import { isAcceptableImage } from 'utils/imageFile';
 
 import { FormikFields, FormikTextArea } from './FormikFields';
 import { UserEditSchema } from './FormikSchemas';
@@ -63,7 +64,7 @@ const EditProfileDialog = ({ onClose }: IProps) => {
   }, [isConfirmOpen, requestClose]);
 
   const handleChangeFile = async (file?: File) => {
-    if (!file || !ACCEPTED_TYPES.includes(file.type)) return;
+    if (!file || !isAcceptableImage(file)) return;
     const formData = new FormData();
     formData.append('avatar', file);
 

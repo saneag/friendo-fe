@@ -10,8 +10,8 @@ interface Call {
 
 const calls: Call[] = [];
 let refreshStatus = 200;
-// Pending 403 "Access denied" answers by url, used to simulate an expired access cookie.
-let denials: Record<string, { message: string; times: number }> = {};
+// Pending 403 ACCESS_DENIED answers by url, used to simulate an expired access cookie.
+let denials: Record<string, { code?: string; message?: string; times: number }> = {};
 
 // Both axios instances created by the service inherit this fake network layer.
 axios.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
@@ -35,7 +35,7 @@ axios.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
   const denial = denials[config.url ?? ''];
   if (denial && denial.times > 0) {
     denial.times -= 1;
-    return respond(403, { message: denial.message });
+    return respond(403, { code: denial.code, message: denial.message });
   }
   return respond(200, { ok: true });
 };
@@ -65,7 +65,7 @@ describe('cookie based session', () => {
   });
 
   it('renews the session once and repeats the request when the access cookie expired', async () => {
-    denials['/get-posts'] = { message: 'Access denied', times: 1 };
+    denials['/get-posts'] = { code: 'ACCESS_DENIED', times: 1 };
 
     const response = await api.get('/get-posts');
 
@@ -77,8 +77,8 @@ describe('cookie based session', () => {
   });
 
   it('shares one renewal between simultaneous requests', async () => {
-    denials['/get-posts'] = { message: 'Access denied', times: 1 };
-    denials['/get-post/1'] = { message: 'Access denied', times: 1 };
+    denials['/get-posts'] = { code: 'ACCESS_DENIED', times: 1 };
+    denials['/get-post/1'] = { code: 'ACCESS_DENIED', times: 1 };
 
     await Promise.all([api.get('/get-posts'), api.get('/get-post/1')]);
 
@@ -86,7 +86,7 @@ describe('cookie based session', () => {
   });
 
   it('announces the end of the session only when the refresh token is rejected', async () => {
-    denials['/get-posts'] = { message: 'Access denied', times: 5 };
+    denials['/get-posts'] = { code: 'ACCESS_DENIED', times: 5 };
     refreshStatus = 401;
 
     await expect(api.get('/get-posts')).rejects.toBeTruthy();
@@ -95,7 +95,7 @@ describe('cookie based session', () => {
   });
 
   it('keeps the session when renewing fails because of a server error', async () => {
-    denials['/get-posts'] = { message: 'Access denied', times: 5 };
+    denials['/get-posts'] = { code: 'ACCESS_DENIED', times: 5 };
     refreshStatus = 500;
 
     await expect(api.get('/get-posts')).rejects.toBeTruthy();
@@ -115,7 +115,7 @@ describe('cookie based session', () => {
   });
 
   it('does not try to renew the session during login', async () => {
-    denials['/user/login'] = { message: 'Access denied', times: 1 };
+    denials['/user/login'] = { code: 'ACCESS_DENIED', times: 1 };
 
     await expect(api.post('/user/login')).rejects.toBeTruthy();
 
