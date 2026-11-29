@@ -9,8 +9,14 @@ interface IVersion {
   environment?: string;
 }
 
-const formatBuiltAt = (value: string | null | undefined) =>
-  value ? new Date(value).toLocaleString() : 'unknown';
+const formatBuiltAt = (value: string | null | undefined) => {
+  const date = value ? new Date(value) : null;
+  if (!date || Number.isNaN(date.getTime())) return 'unknown';
+  return new Intl.DateTimeFormat(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'medium',
+  }).format(date);
+};
 
 const Row = ({ label, value }: { label: string; value: string }) => (
   <div className="flex justify-between gap-4 text-sm">
