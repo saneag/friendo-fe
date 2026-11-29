@@ -23,6 +23,8 @@ export const useRoutes = (isAuthenticated: boolean) => {
   return (
     <Routes>
       <Route path="/login" element={<Pages.Login />} />
+      <Route path="/forgot-password" element={<Pages.ForgotPassword />} />
+      <Route path="/reset-password" element={<Pages.ResetPassword />} />
       <Route
         path="*"
         element={

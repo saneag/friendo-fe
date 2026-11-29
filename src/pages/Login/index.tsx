@@ -4,6 +4,7 @@ import { Form, Formik, type FormikHelpers } from 'formik';
 import { LoaderCircle } from 'lucide-react';
 import { useAppDispatch } from 'redux/store';
 import { useLocation, useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
 
 import { login, register, resetStatus } from 'redux/slices/userSlice';
 import { type IUserRegister } from 'shared/interfaces/IUser';
@@ -124,6 +125,15 @@ const Login = () => {
                       : 'Request failed')
                   }
                 />
+              )}
+
+              {!isRegister && (
+                <Link
+                  to="/forgot-password"
+                  className="mb-4 -mt-2 w-9/12 self-center text-right text-sm font-bold text-blue-700 underline"
+                >
+                  Forgot password?
+                </Link>
               )}
 
               <div className="flex justify-around">
