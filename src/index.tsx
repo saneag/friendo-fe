@@ -7,6 +7,9 @@ import { store } from 'redux/store';
 import './styles.css';
 
 import App from './App';
+import { initOverlayScrollbars } from 'utils/overlayScrollbars';
+
+initOverlayScrollbars();
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement,

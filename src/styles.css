@@ -39,21 +39,42 @@ select:-webkit-autofill:focus {
   caret-color: white;
 }
 
+/* Native scrollbars are hidden; src/utils/overlayScrollbars.ts draws macOS-style thumbs */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 @utility scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: #8f8f8f #454545;
+  scrollbar-width: none;
+}
 
-  &::-webkit-scrollbar {
-    width: 10px;
-  }
+.overlay-scrollbar-thumb {
+  position: fixed;
+  z-index: 100;
+  width: 6px;
+  display: none;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.55);
+  mix-blend-mode: difference;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  transition:
+    opacity 300ms,
+    width 300ms,
+    background-color 300ms;
+}
 
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
+.overlay-scrollbar-thumb.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
 
-  &::-webkit-scrollbar-thumb {
-    background-color: #8f8f8f;
-    border-radius: 10px;
-    border: 2px solid #ffffff;
-  }
+.overlay-scrollbar-thumb:hover {
+  width: 8px;
+  background: rgb(255 255 255 / 0.85);
 }
