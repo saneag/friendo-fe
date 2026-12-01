@@ -43,6 +43,8 @@ const frontendVersion: IVersion = {
   builtAt: __APP_BUILT_AT__ || null,
 };
 
+const apiRoot = (import.meta.env.VITE_API_URL || '/api/hf').replace(/\/hf$/, '');
+
 const Version = () => {
   useDocumentTitle('Version');
   const [backend, setBackend] = React.useState<IVersion | null>(null);
@@ -50,7 +52,7 @@ const Version = () => {
 
   React.useEffect(() => {
     axios
-      .get<IVersion>('/version')
+      .get<IVersion>('/version', { baseURL: apiRoot })
       .then((response) => setBackend(response.data))
       .catch(() => setFailed(true));
   }, []);
