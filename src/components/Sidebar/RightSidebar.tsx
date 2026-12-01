@@ -43,11 +43,13 @@ const RightSidebar = () => {
 
   return (
     <aside className="sticky top-20 -mx-1 hidden max-h-[calc(100vh-6rem)] scrollbar flex-col gap-4 overflow-y-auto overscroll-contain px-1 pb-1 md:flex">
-      {data.people.length > 0 && (
-        <SideCard
-          title="People to follow"
-          icon={<UsersRound className="size-5" />}
-        >
+      <SideCard
+        title="People to follow"
+        icon={<UsersRound className="size-5" />}
+      >
+        {data.people.length === 0 ? (
+          <p className="text-sm text-gray-600">No one to follow yet.</p>
+        ) : (
           <ul className="flex flex-col gap-3">
             {data.people.map((person) => (
               <li key={person.id} className="flex items-center gap-3">
@@ -69,11 +71,13 @@ const RightSidebar = () => {
               </li>
             ))}
           </ul>
-        </SideCard>
-      )}
+        )}
+      </SideCard>
 
-      {data.trending.length > 0 && (
-        <SideCard title="Trending" icon={<Flame className="size-5" />}>
+      <SideCard title="Trending" icon={<Flame className="size-5" />}>
+        {data.trending.length === 0 ? (
+          <p className="text-sm text-gray-600">No trending posts yet.</p>
+        ) : (
           <ol className="flex flex-col gap-3">
             {data.trending.map((post, index) => (
               <li key={post.id} className="flex items-start gap-3">
@@ -95,8 +99,8 @@ const RightSidebar = () => {
               </li>
             ))}
           </ol>
-        </SideCard>
-      )}
+        )}
+      </SideCard>
 
       <SideCard
         title="Recent activity"

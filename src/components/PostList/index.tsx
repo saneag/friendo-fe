@@ -28,6 +28,7 @@ const PostList = ({ children, className, creatorId: authorId }: IPostList) => {
   );
   const [search, setSearch] = React.useState('');
   const page = useAppSelector((state) => state.postReducer.loadedPages);
+  const [loaded, setLoaded] = React.useState(false);
 
   const fetchPosts = React.useCallback(
     async (limit = 10) => {
@@ -36,6 +37,8 @@ const PostList = ({ children, className, creatorId: authorId }: IPostList) => {
         await dispatch(getPosts({ limit, page: 1, search, creatorId }));
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoaded(true);
       }
     },
     [dispatch, search, creatorId],
@@ -63,6 +66,11 @@ const PostList = ({ children, className, creatorId: authorId }: IPostList) => {
         <SearchPost setSearch={setSearch} />
         {children}
       </div>
+      {loaded && posts.length === 0 && (
+        <div className="rounded-2xl bg-white p-8 text-center text-gray-600 shadow-sm">
+          {search ? 'No posts match your search.' : 'No posts yet.'}
+        </div>
+      )}
       <InfiniteScroll
         next={fetchMorePosts}
         hasMore={posts.length < totalPostsNumber}
