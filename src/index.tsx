@@ -8,8 +8,10 @@ import './styles.css';
 
 import App from './App';
 import { initOverlayScrollbars } from 'utils/overlayScrollbars';
+import { preloadLogin } from './pages';
 
 initOverlayScrollbars();
+void preloadLogin();
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement,
