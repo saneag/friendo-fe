@@ -1,7 +1,7 @@
 import React from 'react';
 import { SquarePen } from 'lucide-react';
 
-import PostForm from './PostForm';
+import PostForm from './PostForm/LazyPostForm';
 import { AnimatePresence } from 'framer-motion';
 
 const AddPost = () => {

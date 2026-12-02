@@ -1,23 +1,14 @@
-import Home from './Home';
-import Groups from './Groups';
-import Login from './Login';
-import ForgotPassword from './ForgotPassword';
-import ResetPassword from './ResetPassword';
-import UserProfile from './UserProfile';
-import UserProfileAsGuest from './UserProfile/UserProfileAsGuest';
-import MyPosts from './MyPosts';
-import NotFound from './NotFound';
-import Version from './Version';
+import { lazy } from 'react';
 
 export const Pages = {
-  Home,
-  Groups,
-  Login,
-  ForgotPassword,
-  ResetPassword,
-  UserProfile,
-  UserProfileAsGuest,
-  MyPosts,
-  NotFound,
-  Version,
+  Home: lazy(() => import('./Home')),
+  Groups: lazy(() => import('./Groups')),
+  Login: lazy(() => import('./Login')),
+  ForgotPassword: lazy(() => import('./ForgotPassword')),
+  ResetPassword: lazy(() => import('./ResetPassword')),
+  UserProfile: lazy(() => import('./UserProfile')),
+  UserProfileAsGuest: lazy(() => import('./UserProfile/UserProfileAsGuest')),
+  MyPosts: lazy(() => import('./MyPosts')),
+  NotFound: lazy(() => import('./NotFound')),
+  Version: lazy(() => import('./Version')),
 };

@@ -5,7 +5,7 @@ import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { useAppDispatch } from 'redux/store';
 import { deletePost } from 'redux/slices/postSlice';
 import { type IPostExtended } from 'shared/interfaces/IPost';
-import PostForm from '../../AddPost/PostForm';
+import PostForm from '../../AddPost/PostForm/LazyPostForm';
 
 interface EditButtonsProps {
   post: IPostExtended;
