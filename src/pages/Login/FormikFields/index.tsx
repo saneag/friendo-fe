@@ -28,7 +28,7 @@ export const FormikFields = ({
     <>
       <label
         htmlFor={value}
-        className="text-md font-medium text-gray-400 capitalize max-sm:text-sm"
+        className="text-md font-medium text-gray-600 capitalize max-sm:text-sm"
       >
         {value}
       </label>

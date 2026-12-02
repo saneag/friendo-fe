@@ -7,7 +7,7 @@ interface ILoading {
 const Loading = ({ isServerError }: ILoading) => {
   if (isServerError) {
     return (
-      <div className="flex min-h-screen w-full items-center justify-center bg-gray-100 px-4">
+      <main className="flex min-h-screen w-full items-center justify-center bg-gray-100 px-4">
         <div
           role="alert"
           className="flex w-full max-w-md flex-col items-center rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-gray-200"
@@ -31,12 +31,12 @@ const Loading = ({ isServerError }: ILoading) => {
             Try again
           </button>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-wrap content-center justify-center bg-blue-950">
+    <main className="flex min-h-screen w-full flex-wrap content-center justify-center bg-blue-950">
       <div role="status">
         <svg
           aria-hidden="true"
@@ -56,7 +56,7 @@ const Loading = ({ isServerError }: ILoading) => {
         </svg>
         <span className="sr-only">Loading...</span>
       </div>
-    </div>
+    </main>
   );
 };
 

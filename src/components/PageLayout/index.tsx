@@ -8,11 +8,11 @@ import RightSidebar from 'components/Sidebar/RightSidebar';
  * right. The side columns appear when the screen is wide enough for them.
  */
 const PageLayout = ({ children }: { children: ReactNode }) => (
-  <div className="mx-auto mt-6 grid max-w-352 items-start gap-6 px-4 pb-12 md:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[16rem_minmax(0,42rem)_20rem] xl:justify-center">
+  <main className="mx-auto mt-6 grid max-w-352 items-start gap-6 px-4 pb-12 md:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[16rem_minmax(0,42rem)_20rem] xl:justify-center">
     <LeftSidebar />
     {children}
     <RightSidebar />
-  </div>
+  </main>
 );
 
 export default PageLayout;

@@ -18,7 +18,7 @@ const ForgotPassword = () => {
   const [sentTo, setSentTo] = React.useState('');
 
   return (
-    <div className="flex min-h-screen flex-wrap content-center justify-center bg-blue-950">
+    <main className="flex min-h-screen flex-wrap content-center justify-center bg-blue-950">
       <motion.div
         initial={{ opacity: 0, y: -100 }}
         animate={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ const ForgotPassword = () => {
           </Formik>
         )}
       </motion.div>
-    </div>
+    </main>
   );
 };
 
