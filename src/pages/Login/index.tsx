@@ -130,7 +130,7 @@ const Login = () => {
               {!isRegister && (
                 <Link
                   to="/forgot-password"
-                  className="mb-4 -mt-2 w-9/12 self-center text-right text-sm font-bold text-blue-700 underline"
+                  className="-mt-2 mb-4 w-9/12 self-center text-right text-sm font-bold text-blue-700 underline"
                 >
                   Forgot password?
                 </Link>

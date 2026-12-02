@@ -11,7 +11,10 @@ interface Call {
 const calls: Call[] = [];
 let refreshStatus = 200;
 // Pending 403 ACCESS_DENIED answers by url, used to simulate an expired access cookie.
-let denials: Record<string, { code?: string; message?: string; times: number }> = {};
+let denials: Record<
+  string,
+  { code?: string; message?: string; times: number }
+> = {};
 
 // Both axios instances created by the service inherit this fake network layer.
 axios.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
