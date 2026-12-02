@@ -93,6 +93,9 @@ const Login = () => {
               aria-busy={isSubmitting}
               className="flex size-full flex-col flex-wrap content-center justify-center rounded-2xl py-6"
             >
+              <h1 className="sr-only">
+                {isRegister ? 'Register for Friendo' : 'Log in to Friendo'}
+              </h1>
               {isRegister && (
                 <FormikFields value={'firstName'} placeholder={'John'} />
               )}
