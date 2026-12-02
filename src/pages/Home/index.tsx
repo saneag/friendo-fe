@@ -1,8 +1,10 @@
 import { Components } from 'components';
+import { useDocumentTitle } from 'utils/useDocumentTitle';
 
 const Home = () => {
+  useDocumentTitle('Home');
   return (
-    <Components.PageLayout>
+    <Components.PageLayout heading="Home">
       <Components.PostList>
         <Components.AddPost />
       </Components.PostList>

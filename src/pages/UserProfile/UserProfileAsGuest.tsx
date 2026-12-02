@@ -32,7 +32,7 @@ const UserProfileAsGuest = () => {
   if (visitedUser.id !== id) return <NotFound />;
 
   return (
-    <div className="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-8 px-4 pb-12">
+    <main className="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-8 px-4 pb-12">
       <ProfileHeader user={visitedUser} />
       <div>
         <h2 className="mb-4 text-lg font-semibold text-gray-900">Posts</h2>
@@ -41,7 +41,7 @@ const UserProfileAsGuest = () => {
           className="max-w-none"
         />
       </div>
-    </div>
+    </main>
   );
 };
 

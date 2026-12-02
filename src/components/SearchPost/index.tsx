@@ -33,6 +33,7 @@ const SearchPost = ({ setSearch }: ISearchPost) => {
     <div className="group relative w-full max-w-xs flex-1">
       <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-gray-500 transition-colors group-focus-within:text-blue-600" />
       <input
+        aria-label="Search posts"
         placeholder="Search posts..."
         value={inputValue}
         onChange={handleInputChange}

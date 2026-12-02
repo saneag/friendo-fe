@@ -36,7 +36,11 @@ const CardHeader = () => {
       {isOnAuthorProfile ? (
         <div className="shrink-0">{avatar}</div>
       ) : (
-        <Link to={profileLink} className="shrink-0">
+        <Link
+          to={profileLink}
+          className="shrink-0"
+          aria-label={`${authorName} profile`}
+        >
           {avatar}
         </Link>
       )}

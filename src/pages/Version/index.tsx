@@ -61,7 +61,7 @@ const Version = () => {
   }, []);
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-8">
       <h1 className="text-2xl font-semibold text-gray-900">Version</h1>
       <div className="grid gap-4 sm:grid-cols-2">
         <Card title="Frontend" version={frontendVersion} />
@@ -73,7 +73,7 @@ const Version = () => {
           </section>
         )}
       </div>
-    </div>
+    </main>
   );
 };
 

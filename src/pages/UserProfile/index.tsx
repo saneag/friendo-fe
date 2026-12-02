@@ -14,7 +14,7 @@ const UserProfile = () => {
   useDocumentTitle(`${user.firstName} ${user.lastName}`.trim());
 
   return (
-    <div className="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-8 px-4 pb-12">
+    <main className="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-8 px-4 pb-12">
       <ProfileHeader user={user} onEdit={() => setIsEditOpen(true)} />
 
       <div>
@@ -29,7 +29,7 @@ const UserProfile = () => {
           <EditProfileDialog onClose={() => setIsEditOpen(false)} />
         )}
       </AnimatePresence>
-    </div>
+    </main>
   );
 };
 
