@@ -1,7 +1,7 @@
 import React from 'react';
-import { Form, Formik, useFormikContext } from 'formik';
+import { Form, Formik } from 'formik';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Camera, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 import { useAppDispatch, useAppSelector } from 'redux/store';
 import {
@@ -12,24 +12,14 @@ import {
 import { Components } from 'components';
 import { isAcceptableImage } from 'utils/imageFile';
 
+import AvatarPicker from './AvatarPicker';
+import DirtyReporter from './DirtyReporter';
 import { FormikFields, FormikTextArea } from './FormikFields';
 import { UserEditSchema } from './FormikSchemas';
 
 interface IProps {
   onClose: () => void;
 }
-
-const ACCEPTED_TYPES = ['image/jpeg', 'image/png'];
-
-const DirtyReporter = ({
-  onChange,
-}: {
-  onChange: (dirty: boolean) => void;
-}) => {
-  const { dirty } = useFormikContext();
-  React.useEffect(() => onChange(dirty), [dirty, onChange]);
-  return null;
-};
 
 const EditProfileDialog = ({ onClose }: IProps) => {
   const dispatch = useAppDispatch();
@@ -38,8 +28,6 @@ const EditProfileDialog = ({ onClose }: IProps) => {
   const [avatar, setAvatar] = React.useState<string>(user.avatarUrl);
   const [isDirty, setIsDirty] = React.useState(false);
   const [isConfirmOpen, setIsConfirmOpen] = React.useState(false);
-
-  const [isDragging, setIsDragging] = React.useState(false);
 
   const hasNewAvatar = avatar !== user.avatarUrl;
 
@@ -143,52 +131,7 @@ const EditProfileDialog = ({ onClose }: IProps) => {
                 </div>
 
                 <div className="flex flex-col gap-1 overflow-y-auto px-6 py-5">
-                  <div
-                    onDragOver={(e) => {
-                      e.preventDefault();
-                      setIsDragging(true);
-                    }}
-                    onDragLeave={() => setIsDragging(false)}
-                    onDrop={(e) => {
-                      e.preventDefault();
-                      setIsDragging(false);
-                      handleChangeFile(e.dataTransfer.files[0]);
-                    }}
-                    className={`mb-4 flex items-center gap-4 rounded-2xl border-2 border-dashed p-3 transition ${
-                      isDragging
-                        ? 'border-blue-500 bg-blue-50'
-                        : 'border-transparent'
-                    }`}
-                  >
-                    <Components.ImageRenderer
-                      imageUrl={avatar}
-                      type="userAvatar"
-                      alt="Your avatar"
-                      className="size-20 rounded-full object-cover"
-                    />
-                    <div className="flex flex-col items-start gap-1">
-                      <label
-                        htmlFor="avatar-file"
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
-                      >
-                        <Camera className="size-4" />
-                        Change photo
-                      </label>
-                      <span className="text-xs text-gray-500">
-                        or drag and drop a JPG or PNG here
-                      </span>
-                    </div>
-                    <input
-                      id="avatar-file"
-                      type="file"
-                      accept={ACCEPTED_TYPES.join(',')}
-                      className="sr-only"
-                      onChange={(e) => {
-                        handleChangeFile(e.target.files?.[0]);
-                        e.target.value = '';
-                      }}
-                    />
-                  </div>
+                  <AvatarPicker avatar={avatar} onFile={handleChangeFile} />
 
                   <div className="grid gap-x-4 sm:grid-cols-2">
                     <FormikFields value="firstName" />
